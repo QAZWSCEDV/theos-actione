@@ -1,0 +1,35 @@
+name: Build StatusBarLeftTime
+
+on:
+  workflow_dispatch:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git make clang perl curl dpkg-dev libssl-dev libplist-dev ldid zip unzip
+
+      - name: Setup Theos
+        run: |
+          export THEOS=$HOME/theos
+          git clone --recursive https://github.com/theos/theos.git $THEOS
+          mkdir -p $THEOS/sdks
+          git clone --depth=1 https://github.com/theos/sdks.git /tmp/sdks
+          cp -R /tmp/sdks/iPhoneOS*.sdk $THEOS/sdks/ || true
+          echo "THEOS=$THEOS" >> $GITHUB_ENV
+          echo "$THEOS/bin" >> $GITHUB_PATH
+
+      - name: Build
+        run: make package
+
+      - name: Upload deb
+        uses: actions/upload-artifact@v4
+        with:
+          name: StatusBarLeftTime-deb
+          path: packages/*.deb
