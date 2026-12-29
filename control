@@ -1,0 +1,9 @@
+Package: com.nkx.statusbarlefttime
+Name: StatusBarLeftTime
+Version: 1.0
+Architecture: iphoneos-arm
+Description: Move iOS 6 status bar time to the left
+Maintainer: NKX
+Author: NKX
+Section: Tweaks
+Depends: mobilesubstrate
